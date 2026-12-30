@@ -616,13 +616,13 @@ CURATED_COMPONENTS = [
         "dependencies": [
             {
                 "name": "base",
-                "repository": "https://istio-release.storage.googleapis.com/charts",
+                "repository": "https://blob.istio.io/istio-release/charts",
                 "version": "1.29.2",
                 "app_version": "1.29.2",
             },
             {
                 "name": "istiod",
-                "repository": "https://istio-release.storage.googleapis.com/charts",
+                "repository": "https://blob.istio.io/istio-release/charts",
                 "version": "1.29.2",
                 "app_version": "1.29.2",
             },
@@ -1758,15 +1758,18 @@ CURATED_COMPONENTS = [
             {
                 "name": "valkey",
                 "repository": "https://valkey.io/valkey-helm/",
-                "version": "0.9.4",
-                "app_version": "9.0.2",
+                "version": "1.1.1",
+                "app_version": "9.2.2",
             }
         ],
         "values": {
             "valkey": {
                 "service": {"type": "ClusterIP"},
-                "dataStorage": {"requestedSize": "8Gi"},
-                "replica": {"enabled": False, "replicas": 2},
+                # Valkey chart 1.0 replaced dataStorage with persistence and refuses
+                # to render when size/existingClaim/hostPath is set while disabled.
+                "persistence": {"enabled": True, "size": "8Gi"},
+                # Chart 1.0 counts the primary in replica.replicas (3 = primary + 2 replicas).
+                "replica": {"enabled": False, "replicas": 3},
                 "tls": {"enabled": False},
             }
         },
@@ -1781,7 +1784,7 @@ CURATED_COMPONENTS = [
                 options=SERVICE_TYPE_OPTIONS,
             ),
             q(
-                "valkey.dataStorage.requestedSize",
+                "valkey.persistence.size",
                 "Primary PVC size",
                 "string",
                 "8Gi",

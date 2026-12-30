@@ -13,7 +13,7 @@ questions:
   - ClusterIP
   - LoadBalancer
   - NodePort
-- variable: valkey.dataStorage.requestedSize
+- variable: valkey.persistence.size
   label: Primary PVC size
   type: string
   default: 8Gi

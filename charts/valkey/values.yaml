@@ -2,10 +2,11 @@
 valkey:
   service:
     type: ClusterIP
-  dataStorage:
-    requestedSize: 8Gi
+  persistence:
+    enabled: true
+    size: 8Gi
   replica:
     enabled: false
-    replicas: 2
+    replicas: 3
   tls:
     enabled: false

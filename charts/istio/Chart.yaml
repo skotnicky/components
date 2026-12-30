@@ -4,11 +4,11 @@ name: ccf-istio
 description: Curated Istio wrapper chart for the Cloudera Cloud Factory components
   catalog.
 type: application
-version: 0.1.2
+version: 0.1.3
 appVersion: 1.29.2
 annotations:
   ccf.catalog/source-classification: official
-  ccf.catalog/source-repository: https://istio-release.storage.googleapis.com/charts
+  ccf.catalog/source-repository: https://blob.istio.io/istio-release/charts
   ccf.catalog/default-namespace: istio-system
   ccf.catalog/smoke-profile: default
   ccf.catalog/image-source-choice: upstream-official
@@ -16,10 +16,10 @@ annotations:
   ccf.catalog/release-notes-url: https://istio.io/latest/news/releases/
 dependencies:
 - name: base
-  repository: https://istio-release.storage.googleapis.com/charts
+  repository: https://blob.istio.io/istio-release/charts
   version: 1.29.2
 - name: istiod
-  repository: https://istio-release.storage.googleapis.com/charts
+  repository: https://blob.istio.io/istio-release/charts
   version: 1.29.2
 home: https://istio.io
 icon: https://istio.io/latest/favicons/android-192x192.png
