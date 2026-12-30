@@ -15,7 +15,7 @@ This chart packages upstream Helm dependencies with curated default values and a
 - Namespace: `mysql`
 - Smoke profile: `manual-only`
 - Image source choice: `upstream-official`
-- Chart version: `0.1.0`
+- Chart version: `0.1.1`
 - App version: `8.4`
 
 ## Notes

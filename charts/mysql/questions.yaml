@@ -24,14 +24,14 @@ questions:
     and `mysql-replication-password` keys expected by the chart.
   group: Security
   required: false
-- variable: mysql.primary.persistence.size
+- variable: mysql.standalone.persistence.size
   label: Primary PVC size
   type: string
   default: 20Gi
   description: Persistent volume size for the MySQL primary pod.
   group: Storage
   required: true
-- variable: mysql.primary.service.type
+- variable: mysql.service.type
   label: Service type
   type: enum
   default: ClusterIP

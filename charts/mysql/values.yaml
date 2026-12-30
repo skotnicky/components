@@ -5,11 +5,11 @@ mysql:
     database: openmetadata_db
     username: openmetadata_user
     existingSecret: ''
-  primary:
+  standalone:
     persistence:
       enabled: true
       size: 20Gi
-    service:
-      type: ClusterIP
+  service:
+    type: ClusterIP
   metrics:
     enabled: false
