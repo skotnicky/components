@@ -8,15 +8,15 @@ This chart packages upstream Helm dependencies with curated default values and a
 
 ## Upstream Dependencies
 
-- `base` from `https://istio-release.storage.googleapis.com/charts` at `1.29.2`
-- `istiod` from `https://istio-release.storage.googleapis.com/charts` at `1.29.2`
+- `base` from `https://blob.istio.io/istio-release/charts` at `1.29.2`
+- `istiod` from `https://blob.istio.io/istio-release/charts` at `1.29.2`
 
 ## Defaults
 
 - Namespace: `istio-system`
 - Smoke profile: `default`
 - Image source choice: `upstream-official`
-- Chart version: `0.1.2`
+- Chart version: `0.1.3`
 - App version: `1.29.2`
 
 ## Notes
@@ -32,7 +32,7 @@ Official Istio control-plane wrapper combining the base and istiod charts.
 
 ## References
 
-- Source repository: `https://istio-release.storage.googleapis.com/charts`
+- Source repository: `https://blob.istio.io/istio-release/charts`
 - Project home: https://istio.io
 - Release notes: https://istio.io/latest/news/releases/
 - Icon: https://istio.io/latest/favicons/android-192x192.png
