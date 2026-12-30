@@ -878,10 +878,12 @@ CURATED_COMPONENTS = [
                     "username": "openmetadata_user",
                     "existingSecret": "",
                 },
-                "primary": {
+                # HelmForge MySQL uses standalone.persistence and top-level service,
+                # not Bitnami-style primary.* keys.
+                "standalone": {
                     "persistence": {"enabled": True, "size": "20Gi"},
-                    "service": {"type": "ClusterIP"},
                 },
+                "service": {"type": "ClusterIP"},
                 "metrics": {"enabled": False},
             }
         },
@@ -914,7 +916,7 @@ CURATED_COMPONENTS = [
                 "Security",
             ),
             q(
-                "mysql.primary.persistence.size",
+                "mysql.standalone.persistence.size",
                 "Primary PVC size",
                 "string",
                 "20Gi",
@@ -923,7 +925,7 @@ CURATED_COMPONENTS = [
                 required=True,
             ),
             q(
-                "mysql.primary.service.type",
+                "mysql.service.type",
                 "Service type",
                 "enum",
                 "ClusterIP",

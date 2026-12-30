@@ -41,6 +41,9 @@
   "milvus": {
     "chart_version": "0.1.0"
   },
+  "mysql": {
+    "chart_version": "0.1.1"
+  },
   "netbox": {
     "chart_version": "0.1.2"
   },
